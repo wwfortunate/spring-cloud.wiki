@@ -1,0 +1,65 @@
+#### [Configuration](https://www.consul.io/docs/agent/options.html)
+
+######   demo
+```
+{
+  "datacenter": "wwdc",
+  "data_dir": "/data/consul/data",
+  "log_level": "INFO",
+  "node_name": "consul-v0",
+  "server": true,
+  "bootstrap_expect": 1,
+  "bind_addr": "192.168.25.128",
+  "client_addr": "192.168.25.128",
+  "retry_join": ["192.168.25.128","192.168.25.129"],
+  "retry_interval": "30s",
+  "enable_debug": false,
+  "rejoin_after_leave": true,
+  "start_join": ["192.168.25.128","192.168.25.129"],
+  "enable_syslog": true,
+  "syslog_facility": "local0",
+  "ui":true,
+  "acl_datacenter":"wwdc",
+  "acl_default_policy":"deny",
+  "acl_master_token":"99313f94-48eb-4701-805d-1c32bb837c10"
+}
+```
+####  [acl](https://www.consul.io/docs/guides/acl.html)
+
+######  demo
+```json
+{
+  "agent": {
+	"":{
+    	"policy" : "read"
+    }
+  },
+   "node": {
+	"":{
+    	"policy" : "read"
+    }
+  },
+  "key": {
+    "": {
+      "policy": "read"
+    }
+  },
+  "service": {
+      "": {
+          "policy": "read"
+      }
+  },
+  "event": {
+    "": {
+      "policy": "read"
+    }
+  },
+  "query": {
+    "": {
+      "policy": "read"
+    }
+  },
+  "keyring": "read",
+  "operator" : "read"
+}
+```
